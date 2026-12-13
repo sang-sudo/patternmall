@@ -1,0 +1,30 @@
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #1c1f2a;
+  --muted: #6b7180;
+  --line: #e4e6ee;
+  --primary: #4f46e5;
+  --primary-weak: #eef0ff;
+  --danger: #d93a3a;
+  --danger-weak: #fdecec;
+  --success: #16834a;
+  --success-weak: #e6f6ec;
+  --warning: #b86e00;
+  --warning-weak: #fff3dc;
+  --info: #0f6fb8;
+  --info-weak: #e5f2fc;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(20, 24, 40, 0.06), 0 4px 16px rgba(20, 24, 40, 0.05);
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { margin: 0; line-height: 1.3; }
