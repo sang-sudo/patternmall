@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() &&
+        get(/databases/$(db)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    // P8 State 패턴과 같은 전이표를 서버에서도 강제한다.
+    function validTransition(from, to) {
+      return (from == 'PAID' && to in ['PREPARING', 'CANCELLED']) ||
+             (from == 'PREPARING' && to in ['SHIPPED', 'CANCELLED']) ||
+             (from == 'SHIPPED' && to == 'DELIVERED');
+    }
+    function onlyStatusFields() {
+      return request.resource.data.diff(resource.data).affectedKeys()
+        .hasOnly(['status', 'statusHistory', 'updatedAt']);
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if request.auth.uid == uid && request.resource.data.role == 'customer';
+      allow update: if request.auth.uid == uid &&
+        request.resource.data.role == resource.data.role;
+      match /cart/{itemId} {
+        allow read, write: if request.auth.uid == uid;
+      }
+    }
+
+    match /products/{id} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      // 고객은 주문 트랜잭션에서 stock, salesCount만 바꿀 수 있다
+      allow update: if isAdmin() || (signedIn() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock', 'salesCount']) &&
+        request.resource.data.stock >= 0);
+    }
+
+    match /productOptions/{code} { allow read: if true; allow write: if isAdmin(); }
+    match /coupons/{code}        { allow read: if signedIn(); allow write: if isAdmin(); }
+
+    match /orders/{id} {
+      allow read: if signedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid &&
+        request.resource.data.status == 'PAID';
+      allow update: if onlyStatusFields() && (
+        (isAdmin() && validTransition(resource.data.status, request.resource.data.status)) ||
+        (resource.data.userId == request.auth.uid &&
+          request.resource.data.status == 'CANCELLED' &&
+          resource.data.status in ['PAID', 'PREPARING']));
+    }
+  }
+}
