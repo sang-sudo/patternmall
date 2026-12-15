@@ -46,7 +46,25 @@ npm run dev               # http://localhost:5173
 npm test                 # Vitest 전체 (Firebase 없이 실행)
 npm run coverage         # src/patterns 커버리지, HTML 보고서는 docs/report/coverage/
 npm run lint             # 계층 규칙(no-restricted-imports) 포함
+npm run test:rules       # Firestore 보안 규칙 테스트 (Java 11 이상 필요, 에뮬레이터 사용)
 ```
+
+GitHub Actions(`.github/workflows/ci.yml`)가 push와 Pull Request마다 lint, 단위 테스트, 빌드, 보안 규칙 테스트를 실행합니다.
+
+## 기능 확인 순서
+
+접속 주소: http://s.jedutools.io:22215 (테스트 계정은 LMS 제출란에 기재)
+
+1. 고객으로 로그인 → 카테고리 필터, 정렬, 상품 옵션 선택
+2. 장바구니 담기 → 수량 변경 → 삭제 → 실행 취소
+3. 주소를 비우고 결제 → 오류 안내 확인 → 주소 입력, 쿠폰 `SALE10` 적용 → 결제
+4. 다른 창에서 관리자로 로그인 → 주문 관리에서 배송 준비, 배송 시작 → 고객 화면이 바로 바뀌는지 확인
+
+## AI와 외부 자료 활용
+
+- Claude Code(AI): 설계 문서를 바탕으로 코드, 테스트, 배포 설정, 문서 초안을 작성하는 데 사용했습니다. 자동 테스트와 실제 화면으로 동작을 확인했습니다.
+- 상품 사진: Unsplash (`scripts/productImages.js`)
+- 라이브러리: `package.json` 참고
 
 ## 배포 (JCloud)
 
