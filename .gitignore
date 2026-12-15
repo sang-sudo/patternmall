@@ -11,3 +11,6 @@ serviceAccount*.json
 .vscode/
 .idea/
 .claude/
+
+# 보고서 초안(개인정보가 보이는 캡처 포함)
+/report/

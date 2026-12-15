@@ -92,7 +92,7 @@
 .discount { color: var(--danger); }
 .empty { text-align: center; padding: 48px 16px; color: var(--muted); }
 
-.status { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.status { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
 .tone-primary { background: var(--primary-weak); color: var(--primary); }
 .tone-warning { background: var(--warning-weak); color: var(--warning); }
 .tone-info { background: var(--info-weak); color: var(--info); }
